@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Color Prediction Game</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+color:white;
+}
+
+.container{
+width:420px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(12px);
+padding:25px;
+border-radius:15px;
+box-shadow:0 0 30px rgba(0,0,0,0.4);
+text-align:center;
+}
+
+h1{
+margin-bottom:10px;
+}
+
+.round{
+font-size:14px;
+opacity:.8;
+margin-bottom:10px;
+}
+
+.timer{
+font-size:50px;
+font-weight:bold;
+color:#FFD700;
+margin-bottom:20px;
+}
+
+.buttons{
+display:flex;
+justify-content:space-between;
+margin-bottom:15px;
+}
+
+button{
+width:30%;
+padding:12px;
+border:none;
+border-radius:10px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.green{background:#00c853;color:white;}
+.red{background:#ff1744;color:white;}
+.violet{background:#7c4dff;color:white;}
+
+.message{
+margin-top:10px;
+font-size:16px;
+min-height:20px;
+}
+
+table{
+width:100%;
+margin-top:20px;
+border-collapse:collapse;
+font-size:14px;
+}
+
+th,td{
+padding:8px;
+border-bottom:1px solid rgba(255,255,255,0.2);
+}
+
+th{
+color:#FFD700;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Color Prediction</h1>
+
+<div class="round">
+Round ID: <span id="round">1</span>
+</div>
+
+<div class="timer" id="timer">30</div>
+
+<div class="buttons">
+<button class="green" onclick="predict('Green')">Green</button>
+<button class="red" onclick="predict('Red')">Red</button>
+<button class="violet" onclick="predict('Violet')">Violet</button>
+</div>
+
+<div class="message" id="msg">Choose a color</div>
+
+<table>
+<thead>
+<tr>
+<th>Round</th>
+<th>Result</th>
+<th>Your Bet</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody id="history"></tbody>
+
+</table>
+
+</div>
+
+<script>
+
+let time=30
+let round=1
+let userChoice=null
+
+function predict(color){
+userChoice=color
+document.getElementById("msg").innerText="You selected "+color
+}
+
+function result(){
+
+let colors=["Green","Red","Violet"]
+let winColor=colors[Math.floor(Math.random()*3)]
+
+let status="Lose"
+
+if(userChoice==winColor){
+status="Win"
+}
+
+let row=`
+<tr>
+<td>${round}</td>
+<td>${winColor}</td>
+<td>${userChoice || "-"}</td>
+<td>${status}</td>
+</tr>
+`
+
+document.getElementById("history").innerHTML=row+
+document.getElementById("history").innerHTML
+
+document.getElementById("msg").innerText="Result: "+winColor
+
+round++
+document.getElementById("round").innerText=round
+
+userChoice=null
+
+}
+
+setInterval(()=>{
+
+time--
+document.getElementById("timer").innerText=time
+
+if(time==0){
+
+result()
+time=30
+
+}
+
+},1000)
+
+</script>
+
+</body>
+</html>
